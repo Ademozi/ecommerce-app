@@ -1,69 +1,71 @@
 // use prisma-next
-
 model Admin {
-  id        Int      @id @default(autoincrement())
+  id        Int                        @id @default(autoincrement())
   name      String
-  email     String   @unique
+  email     String                     @unique
   password  String
-  createdAt TimestamptzString @default(now())
+  createdAt TimestamptzString          @default(now())
   updatedAt temporal.updatedAtString()
 }
 
 model Category {
-  id        Int      @id @default(autoincrement())
-  name      String   @unique
-  slug      String   @unique
+  id        Int                        @id @default(autoincrement())
+  name      String                     @unique
+  slug      String                     @unique
   products  Product[]
-  createdAt TimestamptzString @default(now())
+  createdAt TimestamptzString          @default(now())
   updatedAt temporal.updatedAtString()
 }
 
 model Product {
-  id          Int      @id @default(autoincrement())
+  id          Int                        @id @default(autoincrement())
   name        String
   description String?
   price       Numeric
-  stock       Int      @default(0)
+  stock       Int                        @default(0)
   imageUrl    String?
-  isAvailable Boolean  @default(true)
+  isAvailable Boolean                    @default(true)
 
-  category    Category @relation(fields: [categoryId], references: [id])
+  category    Category                   @relation(fields:[categoryId], references:[id])
   categoryId  Int
 
   orderItems  OrderItem[]
 
-  createdAt   TimestamptzString @default(now())
+  createdAt   TimestamptzString          @default(now())
   updatedAt   temporal.updatedAtString()
 }
 
 model Order {
-  id           Int         @id @default(autoincrement())
+  id           Int                        @id @default(autoincrement())
   customerName String
   phone        String
   wilaya       String
   address      String
   note         String?
 
-  status       OrderStatus @default(NEW)
+  status       OrderStatus                @default(NEW)
   totalPrice   Numeric
 
   items        OrderItem[]
 
-  createdAt    TimestamptzString @default(now())
+  createdAt    TimestamptzString          @default(now())
   updatedAt    temporal.updatedAtString()
 }
 
 model OrderItem {
-  id        Int     @id @default(autoincrement())
+  id        Int                        @id @default(autoincrement())
   quantity  Int
   unitPrice Numeric
   subtotal  Numeric
 
-  order     Order   @relation(fields: [orderId], references: [id])
+  order     Order                      @relation(fields:[orderId], references:[id])
   orderId   Int
 
-  product   Product @relation(fields: [productId], references: [id])
+  product   Product                    @relation(fields:[productId], references:[id])
   productId Int
+
+  createdAt TimestamptzString          @default(now())
+  updatedAt temporal.updatedAtString()
 }
 
 enum OrderStatus {
