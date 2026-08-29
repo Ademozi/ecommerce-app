@@ -1,21 +1,75 @@
 // use prisma-next
 
-model User {
+model Admin {
   id        Int      @id @default(autoincrement())
+  name      String
   email     String   @unique
-  username  String?
-  name      String?
-  posts     Post[]
+  password  String
   createdAt TimestamptzString @default(now())
   updatedAt temporal.updatedAtString()
 }
 
-model Post {
+model Category {
   id        Int      @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User     @relation(fields: [authorId], references: [id])
-  authorId  Int
+  name      String   @unique
+  slug      String   @unique
+  products  Product[]
   createdAt TimestamptzString @default(now())
   updatedAt temporal.updatedAtString()
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  price       Numeric
+  stock       Int      @default(0)
+  imageUrl    String?
+  isAvailable Boolean  @default(true)
+
+  category    Category @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+
+  orderItems  OrderItem[]
+
+  createdAt   TimestamptzString @default(now())
+  updatedAt   temporal.updatedAtString()
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  customerName String
+  phone        String
+  wilaya       String
+  address      String
+  note         String?
+
+  status       OrderStatus @default(NEW)
+  totalPrice   Numeric
+
+  items        OrderItem[]
+
+  createdAt    TimestamptzString @default(now())
+  updatedAt    temporal.updatedAtString()
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  quantity  Int
+  unitPrice Numeric
+  subtotal  Numeric
+
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   Int
+
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+}
+
+enum OrderStatus {
+  NEW
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
 }
