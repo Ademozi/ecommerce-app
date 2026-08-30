@@ -32,3 +32,37 @@ export const getProducts = async (_req: Request, res: Response) => {
     }
   
 };
+
+export const createProduct = async (req: Request, res: Response) => {
+    try {
+        const {
+            name,
+            description,
+            price,
+            stock,
+            imageUrl,
+            categoryId,
+        } = req.body;
+
+        const products = await db.orm.public.Product.create({
+            name,
+            description,
+            price,
+            stock,
+            imageUrl,
+            categoryId,
+        });
+
+        res.status(201).json({
+            success: true,
+            products,
+        });
+    } catch (error) {
+        console.error("Error creating product:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to create product",
+        });
+    }
+};
