@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { db } from "../prisma/db";
 
-export const getOrders = async (req: Request, res: Response) => {
+export const getOrders = async (_req: Request, res: Response) => {
     try {
 
         const orders = await db.orm.public.Order.select(

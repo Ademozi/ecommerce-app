@@ -2,6 +2,8 @@ import express = require('express');
 import cors = require('cors');
 import productRoutes from "./routes/productRoutes";
 import categoryRoutes from "./routes/categoryRoutes"
+import orderRoutes from "./routes/orderRoutes"
+
 
 const app = express();
 
@@ -15,5 +17,6 @@ app.get('/', (_req, res) => {
 
 app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
+app.use("/api/orders", orderRoutes);
 
 export default app;
