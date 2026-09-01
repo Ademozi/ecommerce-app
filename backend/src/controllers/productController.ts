@@ -178,3 +178,45 @@ export const updateProduct = async (req: Request, res: Response) => {
         });
     }
 };
+
+// Delete a product by id
+export const deleteProduct = async (req: Request, res: Response) => {
+    try {
+        const productId = Number(req.params.id);
+
+        if (!Number.isInteger(productId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid product ID",
+            });
+        }
+
+        const existingProduct = await db.orm.public.Product
+            .where({ id: productId })
+            .first();
+
+        if (!existingProduct) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found",
+            });
+        }
+
+        await db.orm.public.Product
+            .where({ id: productId })
+            .delete();
+
+        return res.json({
+            success: true,
+            message: "Product deleted successfully",
+        });
+
+    } catch (error) {
+        console.error("Error deleting product:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to delete product",
+        });
+    }
+};
