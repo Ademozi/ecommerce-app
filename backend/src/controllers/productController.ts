@@ -115,3 +115,66 @@ export const getProductById = async (req: Request, res: Response) => {
         });
     }
 };
+
+// Update a product
+export const updateProduct = async (req: Request, res: Response) => {
+    try {
+        
+        const productId = Number(req.params.id);
+
+        if (!Number.isInteger(productId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid product ID",
+            });
+        }
+
+        const existingProduct = await db.orm.public.Product
+            .where({ id: productId })
+            .first();
+
+        if (!existingProduct) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found",
+            });
+        }
+
+        const {
+            name,
+            description,
+            price,
+            stock,
+            imageUrl,
+            isAvailable,
+            categoryId,
+        } = req.body
+
+        const product = await db.orm.public.Product
+            .where({ id: productId })
+            .update({
+                name,
+                description,
+                price,
+                stock,
+                imageUrl,
+                isAvailable,
+                categoryId,
+            });
+
+        return res.json({
+            success: true,
+            message: "Product updated successfully",
+            product,
+        });
+
+    } catch (error) {
+
+        console.error("Error fetching product:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch product"
+        });
+    }
+};
